@@ -434,7 +434,7 @@ function pintarCats(q){
   q=(q||"").toLowerCase();
   const f=cats().filter(r=>(r["Categoría"]+" "+(r["Descripción breve"]||"")).toLowerCase().includes(q));
   $("#cats").innerHTML=f.map(r=>{
-    const listo=!!r.carpetaId, nA=(r.archivos||[]).length;
+    const listo=!!r.carpetaId, nA=contar(r);
     return `<div class="card cat${listo?"":" off"}" data-a="co" data-f="${r._fila}" tabindex="0" role="button">
       <span class="ico">${ICON}</span><h3>${esc(r["Categoría"])}</h3>
       ${r["Descripción breve"]?`<p>${esc(r["Descripción breve"])}</p>`:""}
@@ -470,7 +470,7 @@ document.addEventListener("click",e=>{
       {k:"Unidad",label:"Unidad",value:r.Unidad},
       {k:"Meta",label:"Meta",value:r.Meta},
       {k:"Periodo",label:"Periodo",value:r.Periodo}],v=>accion("indicador_guardar",{fila:+f,...v},"Indicador actualizado")); }
-  if(a==="fb") confirmar("¿Eliminar este archivo? Se enviará a la papelera de Drive.",async()=>{ if(await accion("archivo_borrar",{id:b.dataset.id},"Archivo eliminado")) abrir(actual()); });
+  if(a==="fb") confirmar("¿Eliminar este archivo? Se enviará a la papelera de Drive.",async()=>{ if(await accion("archivo_borrar",{id:b.dataset.id},"Archivo eliminado")) abrir(actual(),false); });
 });
 document.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target.matches(".cat[data-a=co]")){e.preventDefault();e.target.click();} });
 function confirmar(txt,fn){
@@ -481,43 +481,92 @@ function confirmar(txt,fn){
 }
 
 /* ---------- panel de documentos ---------- */
-let abierta=null;
+let abierta=null, camino=[];
 const actual=()=>porFila(DATA.Categorias,abierta);
-function abrir(r){
-  if(!r) return; abierta=r._fila;
-  $("#p-title").textContent=r["Categoría"];
-  const link=r[ENL]||"", open=$("#p-open");
+function contar(n){return (n.archivos||[]).length+(n.subcarpetas||[]).reduce((s,x)=>s+contar(x),0);}
+function nodo(){
+  const r=actual(); if(!r) return null;
+  r.archivos=r.archivos||[]; r.subcarpetas=r.subcarpetas||[];
+  let n={id:r.carpetaId,nombre:r["Categoría"],ver:r[ENL],archivos:r.archivos||[],subcarpetas:r.subcarpetas||[]};
+  const migas=[{nombre:n.nombre,i:0}];
+  for(let k=0;k<camino.length;k++){
+    const s=(n.subcarpetas||[]).find(x=>x.id===camino[k]);
+    if(!s){camino=camino.slice(0,k);break;}
+    n=s; migas.push({nombre:s.nombre,i:k+1});
+  }
+  return {r,n,migas};
+}
+const FOLDER='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+function abrir(r,nuevo){
+  if(!r) return;
+  if(nuevo!==false && abierta!==r._fila) camino=[];
+  abierta=r._fila;
+  const x=nodo(), n=x.n;
+  $("#p-title").innerHTML=x.migas.map((m,k)=>k<x.migas.length-1
+    ?`<a href="#" data-a="mg" data-i="${m.i}" style="color:var(--muted);text-decoration:none">${esc(m.nombre)}</a> <span style="color:var(--muted)">/</span> `
+    :esc(m.nombre)).join("");
+  const open=$("#p-open"), link=n.ver||"";
   if(/^https?:\/\//.test(link)){open.style.display="";open.href=link;} else open.style.display="none";
-  const A=r.archivos||[];
-  $("#p-body").innerHTML=(r.carpetaId?`<div class="upl"><label class="btn primary" for="up">Subir archivos<input id="up" type="file" multiple></label>
-      <span class="prog" id="prog">Cualquier formato, hasta 25 MB por archivo. Si subes un archivo con el mismo nombre, elimina el antiguo para dejar solo la versión vigente.</span></div>`:"")
-    +(A.length?`<ul class="files">${A.map(f=>`<li><span class="fi">${esc(ext(f.nombre))}</span>
+  const S=n.subcarpetas||[], A=n.archivos||[];
+  $("#p-body").innerHTML=(n.id?`<div class="upl">
+      <label class="btn primary" for="up">Subir archivos<input id="up" type="file" multiple></label>
+      <label class="btn primary" for="upd">Subir carpeta<input id="upd" type="file" webkitdirectory multiple></label>
+      <button class="btn" data-a="sn">+ Nueva subcarpeta</button>
+      <span class="prog" id="prog">Cualquier formato, hasta 25 MB por archivo. "Subir carpeta" copia la carpeta completa con sus subcarpetas.</span></div>`:"")
+    +((S.length||A.length)?`<ul class="files">`
+      +(camino.length?`<li><span class="fi">↩</span><span class="fn"><a href="#" data-a="mg" data-i="${camino.length-1}"><b>Volver</b></a></span></li>`:"")
+      +S.map(s=>`<li><span class="fi">${FOLDER}</span>
+        <span class="fn"><a href="#" data-a="sa" data-id="${esc(s.id)}"><b>${esc(s.nombre)}</b></a><small>${contar(s)} documento${contar(s)===1?"":"s"}</small></span>
+        <button class="btn" data-a="sa" data-id="${esc(s.id)}">Abrir</button>
+        <span class="mini"><button class="del" data-a="sb" data-id="${esc(s.id)}">Eliminar</button></span></li>`).join("")
+      +A.map(f=>`<li><span class="fi">${esc(ext(f.nombre))}</span>
         <span class="fn"><b>${esc(f.nombre)}</b><small>${esc(tam(f.tam))} · actualizado ${esc(fecha(f.fecha))}</small></span>
         <a class="btn" href="${esc(f.ver)}" target="_blank" rel="noopener">Ver</a>
         <a class="btn primary" href="${esc(f.bajar)}" target="_blank" rel="noopener" download>Descargar</a>
-        <span class="mini"><button class="del" data-a="fb" data-id="${esc(f.id)}">Eliminar</button></span></li>`).join("")}</ul>`
-      :`<div class="note">${r.carpetaId?"Esta carpeta aún no tiene documentos.":"Esta carpeta aún no está asociada a Drive. Usa Editar para pegar el enlace o crearla."}</div>`);
-  const up=$("#up"); if(up) up.onchange=()=>subir([...up.files],r);
-  $("#panel").classList.add("on"); $("#p-close").focus();
+        <span class="mini"><button class="del" data-a="fb" data-id="${esc(f.id)}">Eliminar</button></span></li>`).join("")+`</ul>`
+      :`<div class="note">${n.id?"Esta carpeta aún no tiene documentos.":"Esta carpeta aún no está asociada a Drive. Usa Editar para pegar el enlace o crearla."}${camino.length?' <a href="#" data-a="mg" data-i="'+(camino.length-1)+'">Volver</a>':""}</div>`);
+  const up=$("#up"); if(up) up.onchange=()=>subir([...up.files],n.id,false);
+  const upd=$("#upd"); if(upd) upd.onchange=()=>subir([...upd.files],n.id,true);
+  $("#panel").classList.add("on");
 }
-async function subir(files,r){
-  const pr=$("#prog"); let n=0;
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-a]"); if(!b) return;
+  const a=b.dataset.a;
+  if(a==="mg"){e.preventDefault();camino=camino.slice(0,+b.dataset.i);abrir(actual(),false);}
+  if(a==="sa"){e.preventDefault();camino.push(b.dataset.id);abrir(actual(),false);}
+  if(a==="sn"){const n=nodo().n; formulario("Nueva subcarpeta en "+n.nombre,[{k:"nombre",label:"Nombre de la subcarpeta",req:true,help:"Ejemplo: 2026, Enero, Turno A."}],
+      async v=>{ if(DEMO){ n.subcarpetas=n.subcarpetas||[]; n.subcarpetas.push({id:"d"+Date.now(),nombre:v.nombre,archivos:[],subcarpetas:[]}); abrir(actual(),false); toast("Subcarpeta creada"); return; }
+        if(await accion("subcarpeta_crear",{padreId:n.id,nombre:v.nombre},"Subcarpeta creada")) abrir(actual(),false); else return false; });}
+  if(a==="sb") confirmar("¿Eliminar esta subcarpeta y todo su contenido? Se enviará a la papelera de Drive.",async()=>{
+      if(DEMO){ const n=nodo().n; const k=n.subcarpetas.findIndex(s=>s.id===b.dataset.id); if(k>=0) n.subcarpetas.splice(k,1); abrir(actual(),false); return; }
+      if(await accion("subcarpeta_borrar",{id:b.dataset.id},"Subcarpeta eliminada")) abrir(actual(),false); });
+});
+async function subir(files,carpetaId,conRuta){
+  const pr=$("#prog"); let n=0, ok=0;
+  files=files.filter(f=>!/^\./.test(f.name));
   for(const file of files){
     n++;
     if(file.size>25*1048576){ toast(file.name+" supera 25 MB"); continue; }
-    pr.textContent=`Subiendo ${n} de ${files.length}: ${file.name}…`;
+    const rel=conRuta?(file.webkitRelativePath||file.name):file.name;
+    const ruta=rel.split("/").slice(0,-1).join("/");
+    pr.textContent=`Subiendo ${n} de ${files.length}: ${rel}…`;
     try{
-      if(DEMO){ demo("archivo_subir",{carpetaId:r.carpetaId,nombre:file.name,tam:file.size,url:URL.createObjectURL(file)}); }
-      else{
-        const b64=await new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(",")[1]);fr.onerror=ko;fr.readAsDataURL(file);});
-        await enviar("archivo_subir",{carpetaId:r.carpetaId,nombre:file.name,tipo:file.type,base64:b64});
+      if(DEMO){
+        let node=nodo().n;
+        ruta.split("/").filter(Boolean).forEach(nm=>{node.subcarpetas=node.subcarpetas||[];let s=node.subcarpetas.find(x=>x.nombre===nm);if(!s){s={id:"d"+Math.random(),nombre:nm,archivos:[],subcarpetas:[]};node.subcarpetas.push(s);}node=s;});
+        node.archivos=node.archivos||[]; node.archivos.unshift({id:"f"+Math.random(),nombre:file.name,tam:file.size,fecha:new Date().toISOString(),ver:URL.createObjectURL(file),bajar:URL.createObjectURL(file)});
+      }else{
+        const b64=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(",")[1]);fr.onerror=rej;fr.readAsDataURL(file);});
+        await enviar("archivo_subir",{carpetaId,ruta,nombre:file.name,tipo:file.type,base64:b64});
       }
+      ok++;
     }catch(e){ toast("Error al subir "+file.name+": "+e.message); }
   }
+  pr.textContent="Actualizando…";
   try{ await cargar(); }catch(e){}
-  render(); abrir(actual()); toast("Archivos subidos");
+  render(); abrir(actual(),false); toast(ok+" archivo"+(ok===1?"":"s")+" subido"+(ok===1?"":"s"));
 }
-function cerrar(){$("#panel").classList.remove("on");$("#p-body").innerHTML="";abierta=null;}
+function cerrar(){$("#panel").classList.remove("on");$("#p-body").innerHTML="";abierta=null;camino=[];}
 $("#p-close").onclick=cerrar;
 $("#panel").onclick=e=>{if(e.target.id==="panel")cerrar();};
 addEventListener("keydown",e=>{if(e.key==="Escape"){ if($("#dlg").classList.contains("on")) cerrarDlg(); else cerrar(); }});

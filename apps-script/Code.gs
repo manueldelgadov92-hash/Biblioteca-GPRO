@@ -67,6 +67,37 @@ function crearCarpeta_(nombre) {
   f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
   return f;
 }
+/* lista archivos y subcarpetas (hasta 4 niveles) */
+function arbol_(folder, nivel) {
+  const archivos = [], subcarpetas = [];
+  const it = folder.getFiles();
+  while (it.hasNext()) {
+    const f = it.next();
+    archivos.push({ id: f.getId(), nombre: f.getName(), tipo: f.getMimeType(),
+      tam: f.getSize(), fecha: f.getLastUpdated().toISOString(),
+      ver: f.getUrl(), bajar: "https://drive.google.com/uc?export=download&id=" + f.getId() });
+  }
+  archivos.sort((a, b) => b.fecha.localeCompare(a.fecha));
+  if (nivel < 4) {
+    const fs = folder.getFolders();
+    while (fs.hasNext()) {
+      const sf = fs.next();
+      const t = arbol_(sf, nivel + 1);
+      subcarpetas.push({ id: sf.getId(), nombre: sf.getName(), ver: sf.getUrl(),
+        archivos: t.archivos, subcarpetas: t.subcarpetas });
+    }
+    subcarpetas.sort((a, b) => a.nombre.localeCompare(b.nombre, "es", { numeric: true }));
+  }
+  return { archivos: archivos, subcarpetas: subcarpetas };
+}
+/* obtiene (o crea) una ruta de subcarpetas "2025/Enero" dentro de una carpeta */
+function ruta_(folder, ruta) {
+  String(ruta || "").split("/").map(x => x.trim()).filter(x => x).forEach(n => {
+    const it = folder.getFoldersByName(n);
+    folder = it.hasNext() ? it.next() : folder.createFolder(n);
+  });
+  return folder;
+}
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
 /* ---------- lectura pública ---------- */
@@ -74,20 +105,9 @@ function doGet() {
   try {
     const cats = filas_("Categorias").map(c => {
       const id = idCarpeta_(c["Enlace de la carpeta en Drive (pegar aquí)"]);
-      const archivos = [];
-      if (id) {
-        try {
-          const it = DriveApp.getFolderById(id).getFiles();
-          while (it.hasNext()) {
-            const f = it.next();
-            archivos.push({ id: f.getId(), nombre: f.getName(), tipo: f.getMimeType(),
-              tam: f.getSize(), fecha: f.getLastUpdated().toISOString(),
-              ver: f.getUrl(), bajar: "https://drive.google.com/uc?export=download&id=" + f.getId() });
-          }
-          archivos.sort((a, b) => b.fecha.localeCompare(a.fecha));
-        } catch (e) { /* carpeta sin acceso */ }
-      }
-      return Object.assign(c, { carpetaId: id, archivos: archivos });
+      let t = { archivos: [], subcarpetas: [] };
+      if (id) { try { t = arbol_(DriveApp.getFolderById(id), 1); } catch (e) { /* carpeta sin acceso */ } }
+      return Object.assign(c, { carpetaId: id, archivos: t.archivos, subcarpetas: t.subcarpetas });
     });
     let links = [];
     try { links = filas_("Links"); } catch (e) {}
@@ -130,8 +150,13 @@ function doPost(e) {
 
     else if (a === "archivo_subir") {
       const blob = Utilities.newBlob(Utilities.base64Decode(d.base64), d.tipo || "application/octet-stream", d.nombre);
-      DriveApp.getFolderById(d.carpetaId).createFile(blob);
+      ruta_(DriveApp.getFolderById(d.carpetaId), d.ruta).createFile(blob);
     }
+    else if (a === "subcarpeta_crear") {
+      const f = ruta_(DriveApp.getFolderById(d.padreId), d.nombre);
+      return json_({ ok: true, id: f.getId() });
+    }
+    else if (a === "subcarpeta_borrar") DriveApp.getFolderById(d.id).setTrashed(true);
     else if (a === "archivo_borrar") DriveApp.getFileById(d.id).setTrashed(true);
 
     else if (a === "noticia_crear") agregarFila_("Noticias", { "Fecha": d.fecha, "Título": d.titulo,

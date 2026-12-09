@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerencia de Proyectos · Seguridad</title>
+<meta name="description" content="Gestión de la Gerencia de Proyectos y biblioteca de documentos de seguridad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  /* =====================================================================
+     CONFIGURACIÓN
+     API_URL: enlace de la "Aplicación web" de Apps Script (termina en /exec).
+     Si queda vacío, la página funciona en MODO DEMOSTRACIÓN: se puede
+     probar todo, pero los cambios no se guardan.
+     ===================================================================== */
+  window.CONFIG = {
+    API_URL: "",
+    TITULO: "Gerencia de Proyectos",
+    SUBTITULO: "Seguridad y Salud Ocupacional · Biblioteca documental",
+    LOGO_URL: ""   // opcional: URL de una imagen con el logo
+  };
+</script>
+<style>
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --surface-2:#eef2f7; --text:#14202e; --muted:#5b6b7d;
+  --line:#dde3ea; --brand:#0f4c81; --brand-2:#e8711c; --brand-soft:#e3edf7; --ok:#1d7a46;
+  --shadow:0 1px 2px rgba(16,32,48,.06),0 4px 16px rgba(16,32,48,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e141b; --surface:#16202b; --surface-2:#1d2936; --text:#e6edf4; --muted:#93a3b5;
+    --line:#2a3846; --brand:#5aa2e0; --brand-2:#f2914a; --brand-soft:#1b3047; --ok:#4cc184;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e141b; --surface:#16202b; --surface-2:#1d2936; --text:#e6edf4; --muted:#93a3b5;
+  --line:#2a3846; --brand:#5aa2e0; --brand-2:#f2914a; --brand-soft:#1b3047; --ok:#4cc184;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--brand)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;flex:none;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.brand-t{font-weight:700;line-height:1.2}
+.brand-s{font-size:12.5px;color:var(--muted)}
+nav.menu{margin-left:auto;display:flex;gap:4px}
+nav.menu a{text-decoration:none;color:var(--muted);font-weight:500;padding:8px 12px;border-radius:8px}
+nav.menu a:hover{background:var(--surface-2);color:var(--text)}
+.theme-btn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;padding:7px 10px;cursor:pointer;font:inherit}
+.hero{background:linear-gradient(135deg,var(--brand),#0a2f52);color:#fff}
+.hero .wrap{padding:48px 16px 56px}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em}
+.hero p{margin:0;max-width:640px;opacity:.88;font-size:16px}
+.hero .bar{width:56px;height:4px;background:var(--brand-2);border-radius:2px;margin-bottom:18px}
+section{padding:40px 0}
+section h2{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+.sec-sub{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.kpi{padding:18px}
+.kpi .lbl{color:var(--muted);font-size:13px;font-weight:500}
+.kpi .val{font-size:30px;font-weight:700;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.kpi .val small{font-size:15px;color:var(--muted);font-weight:500;margin-left:4px}
+.kpi .meta{font-size:12.5px;color:var(--muted)}
+.meter{height:6px;background:var(--surface-2);border-radius:3px;margin-top:10px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok)}
+.news{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.new{padding:18px}
+.new time{font-size:12.5px;color:var(--brand-2);font-weight:600}
+.new h3{margin:6px 0;font-size:16px}
+.new p{margin:0;color:var(--muted)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.search{flex:1;min-width:220px;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit}
+.cats{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.cat{padding:18px;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:8px;transition:transform .12s,border-color .12s}
+.cat:hover,.cat:focus-visible{transform:translateY(-2px);border-color:var(--brand);outline:none}
+.cat .ico{width:42px;height:42px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center}
+.cat h3{margin:0;font-size:16px}
+.cat p{margin:0;color:var(--muted);font-size:13.5px}
+.cat .go{margin-top:auto;color:var(--brand);font-weight:600;font-size:13.5px}
+.cat.off{opacity:.6}
+.empty{color:var(--muted);padding:20px}
+.panel{position:fixed;inset:0;z-index:50;display:none;background:rgba(5,12,20,.55);padding:16px}
+.panel.on{display:flex;align-items:center;justify-content:center}
+.panel .box{background:var(--surface);border-radius:14px;width:min(1000px,100%);height:min(86vh,820px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.panel header{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.panel header h3{margin:0;font-size:17px;flex:1}
+.btn{border:1px solid var(--line);background:var(--surface-2);color:var(--text);border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit;text-decoration:none;font-weight:500;white-space:nowrap}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.panel iframe{flex:1;border:0;width:100%;background:#fff}
+.panel .note{padding:24px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:24px 0;margin-top:20px}
+.badge{display:inline-block;font-size:12px;padding:3px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-weight:600}
+@media (max-width:720px){
+  nav.menu{display:none}
+  .hero .wrap{padding:32px 16px 40px}
+  .panel{padding:0}.panel .box{height:100%;border-radius:0}
+  .panel header{flex-wrap:wrap}
+}
+.links{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.lnk{padding:18px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit}
+.lnk .tag{align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:6px;background:var(--brand-2);color:#fff}
+.lnk h3{margin:0;font-size:16px}
+.qr{width:132px;height:132px;padding:6px;background:#fff;border-radius:8px;border:1px solid var(--line)}
+.qr img,.qr canvas{width:100%!important;height:100%!important}
+.pend{color:var(--muted);font-size:13.5px}
+.edit-btn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;padding:7px 12px;cursor:pointer;font:inherit;font-weight:500}
+body.editing .edit-btn{background:var(--brand-2);border-color:var(--brand-2);color:#fff}
+.edit-bar{display:none;background:#fff4e8;color:#7a3d0a;border-bottom:1px solid #f3cfa8;font-size:14px}
+body.editing .edit-bar{display:block}
+.edit-bar .wrap{padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.add{border:2px dashed var(--line);background:transparent;box-shadow:none;align-items:center;justify-content:center;text-align:center;color:var(--brand);font-weight:600;min-height:150px;text-decoration:none;display:none}
+body.editing .add{display:flex}
+.mini{display:none;gap:6px;flex-wrap:wrap}
+body.editing .mini{display:flex}
+.mini button{border:1px solid var(--line);background:var(--surface-2);color:var(--text);border-radius:7px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.mini button.del{color:#b42318}
+.files{list-style:none;margin:0;padding:8px 16px 16px;overflow:auto;flex:1}
+.files li{display:flex;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.files .fi{width:38px;height:38px;border-radius:8px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:11px;font-weight:700;flex:none;text-transform:uppercase}
+.files .fn{flex:1;min-width:160px}
+.files .fn b{display:block;font-weight:600;overflow-wrap:anywhere}
+.files .fn small{color:var(--muted)}
+.upl{display:none;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--surface-2);gap:10px;align-items:center;flex-wrap:wrap}
+body.editing .upl{display:flex}
+.upl label{cursor:pointer}
+.upl input{display:none}
+.prog{font-size:13px;color:var(--muted);flex:1;min-width:200px}
+.dlg{position:fixed;inset:0;z-index:60;display:none;background:rgba(5,12,20,.55);padding:16px;align-items:center;justify-content:center}
+.dlg.on{display:flex}
+.dlg form{background:var(--surface);border-radius:14px;width:min(480px,100%);padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 60px rgba(0,0,0,.35);max-height:92vh;overflow:auto}
+.dlg h3{margin:0;font-size:18px}
+.dlg label{display:flex;flex-direction:column;gap:5px;font-weight:500;font-size:14px}
+.dlg input,.dlg select,.dlg textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.dlg .help{font-weight:400;color:var(--muted);font-size:12.5px}
+.dlg .row{display:flex;gap:10px;justify-content:flex-end}
+.dlg .err{color:#b42318;font-size:13.5px;min-height:1em}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#14202e;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:70;display:none}
+button.add{font:inherit;cursor:pointer}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="logo" id="logo">GP</div>
+    <div>
+      <div class="brand-t" id="t-titulo"></div>
+      <div class="brand-s" id="t-sub"></div>
+    </div>
+    <nav class="menu">
+      <a href="#links">Links</a>
+      <a href="#gestion">Gestión</a>
+      <a href="#noticias">Noticias</a>
+      <a href="#biblioteca">Biblioteca</a>
+    </nav>
+    <button class="edit-btn" id="editBtn">Editar</button>
+    <button class="theme-btn" id="themeBtn" aria-label="Cambiar tema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+<div class="edit-bar"><div class="wrap">
+  <span id="edit-msg"></span>
+  <button class="btn" id="editExit">Salir de edición</button>
+</div></div>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="bar"></div>
+    <h1 id="h-titulo"></h1>
+    <p>Indicadores de gestión, noticias y documentos de seguridad actualizados, disponibles para descargar.</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="links">
+    <h2>Links de interés</h2>
+    <p class="sec-sub">Accesos de referencia. Escanea el código QR o haz clic para abrir.</p>
+    <div class="grid links" id="links-g"></div>
+  </section>
+
+  <section id="gestion">
+    <h2>Gestión de la Gerencia</h2>
+    <p class="sec-sub" id="kpi-sub">Indicadores clave del periodo.</p>
+    <div class="grid kpis" id="kpis"></div>
+  </section>
+
+  <section id="noticias">
+    <h2>Noticias</h2>
+    <p class="sec-sub">Novedades y comunicados recientes.</p>
+    <div class="grid news" id="news"></div>
+  </section>
+
+  <section id="biblioteca">
+    <h2>Biblioteca documental</h2>
+    <p class="sec-sub">Selecciona una categoría para ver y descargar sus documentos vigentes.</p>
+    <div class="tools">
+      <input class="search" id="q" type="search" placeholder="Buscar categoría…" aria-label="Buscar categoría">
+    </div>
+    <div class="grid cats" id="cats"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" id="foot"></div>
+</footer>
+
+<div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="p-title">
+  <div class="box">
+    <header>
+      <h3 id="p-title"></h3>
+      <a class="btn primary" id="p-open" target="_blank" rel="noopener">Abrir en Drive</a>
+      <button class="btn" id="p-close">Cerrar</button>
+    </header>
+    <div id="p-body" style="flex:1;display:flex;flex-direction:column;min-height:0"></div>
+  </div>
+</div>
+<div class="dlg" id="dlg"><form id="dlg-f" novalidate></form></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+const C = window.CONFIG;
+const $ = s => document.querySelector(s);
+const API = (C.API_URL||"").trim();
+const DEMO = !API;
+let DATA = null, CLAVE = "";
+
+/* ---------- tema ---------- */
+try{const t=localStorage.getItem("tema"); if(t) document.documentElement.dataset.theme=t;}catch(e){}
+$("#themeBtn").onclick=()=>{
+  const cur=document.documentElement.dataset.theme ||
+    (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  const nx=cur==="dark"?"light":"dark";
+  document.documentElement.dataset.theme=nx;
+  try{localStorage.setItem("tema",nx)}catch(e){}
+};
+
+/* ---------- textos ---------- */
+$("#t-titulo").textContent=C.TITULO; $("#h-titulo").textContent=C.TITULO;
+$("#t-sub").textContent=C.SUBTITULO;
+$("#foot").textContent=C.TITULO+" · Documentos administrados por la Gestora de Seguridad";
+if(C.LOGO_URL){$("#logo").innerHTML='<img alt="Logo" src="'+C.LOGO_URL.replace(/"/g,"")+'">';}
+
+/* ---------- datos de ejemplo (modo demostración) ---------- */
+const EJEMPLO={
+  Categorias:[
+    ["DDD GPRO","Diálogos de Desempeño 2025 - 2026"],
+    ["Flash DRT","Informes Flash de DRT"],
+    ["Reunión CPHS DRT","Reuniones del Comité Paritario Faena DRT"],
+    ["Reunión TFDS","Turnos de Fin de Semana: presentación y difusión"],
+    ["Informes DPIS","Informes de Dirección de Protección Industrial"],
+    ["Estándar sitio GPRO","Estándares de sitio de la Gerencia de Proyectos"],
+    ["Eventos GPRO (Flash)","Informes Flash de eventos GPRO"],
+    ["Gestión RF GPRO","Gestión de Riesgos de Fatalidad"]
+  ].map(([c,d],i)=>({_fila:i+2,"Orden":i+1,"Categoría":c,"Enlace de la carpeta en Drive (pegar aquí)":"","Descripción breve":d,"Visible (Sí/No)":"Sí",carpetaId:"demo"+i,archivos:[]})),
+  Links:[
+    {_fila:2,"Nombre":"Reunión Inicio","Enlace":"","Tipo (Link/QR)":"Link","Visible (Sí/No)":"Sí"},
+    {_fila:3,"Nombre":"Gerencia DRT","Enlace":"","Tipo (Link/QR)":"QR","Visible (Sí/No)":"Sí"},
+    {_fila:4,"Nombre":"GPRO","Enlace":"","Tipo (Link/QR)":"QR","Visible (Sí/No)":"Sí"}
+  ],
+  Indicadores:[
+    {_fila:2,"Indicador":"Días sin accidentes con tiempo perdido","Valor":"128","Unidad":"días","Meta":"","Periodo":"Diciembre 2026"},
+    {_fila:3,"Indicador":"Índice de frecuencia","Valor":"0,8","Unidad":"","Meta":"1,0","Periodo":"Diciembre 2026"},
+    {_fila:4,"Indicador":"Cumplimiento programa de seguridad","Valor":"92","Unidad":"%","Meta":"100","Periodo":"Diciembre 2026"}
+  ],
+  Noticias:[
+    {_fila:2,"Fecha":"2026-12-01","Título":"Lanzamiento de la biblioteca documental","Resumen":"Ya está disponible la biblioteca de documentos de seguridad de la Gerencia de Proyectos.","Enlace (opcional)":"","Visible (Sí/No)":"Sí"}
+  ]
+};
+
+/* ---------- utilidades ---------- */
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const visible=r=>!/^no$/i.test((r["Visible (Sí/No)"]||"").trim());
+const num=v=>parseFloat(String(v).replace(/\./g,"").replace(",","."));
+const ENL="Enlace de la carpeta en Drive (pegar aquí)";
+function fecha(s){const d=new Date(String(s).length===10?s+"T12:00:00":s); return isNaN(d)?s:d.toLocaleDateString("es-CL",{day:"numeric",month:"long",year:"numeric"});}
+function hoy(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function tam(b){b=+b||0;return b>1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB";}
+function ext(n){const m=String(n).match(/\.([a-z0-9]{1,5})$/i);return m?m[1]:"doc";}
+function toast(t){const el=$("#toast");el.textContent=t;el.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display="none",3200);}
+const ICON='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+
+/* ---------- servidor ---------- */
+async function cargar(){
+  if(DEMO){ if(!DATA) DATA=JSON.parse(JSON.stringify(EJEMPLO)); return; }
+  const r=await fetch(API+(API.includes("?")?"&":"?")+"t="+Date.now());
+  const j=await r.json(); if(!j.ok) throw new Error(j.error||"Error al leer");
+  DATA=j;
+}
+async function enviar(accion,datos){
+  if(DEMO){ demo(accion,datos); return; }
+  const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify({clave:CLAVE,accion,datos})});
+  const j=await r.json(); if(!j.ok) throw new Error(j.error||"No se pudo guardar");
+}
+/* en demostración los cambios quedan solo en esta pestaña */
+function demo(a,d){
+  const L=DATA.Links,K=DATA.Categorias,N=DATA.Noticias,I=DATA.Indicadores;
+  const nf=arr=>Math.max(1,...arr.map(x=>x._fila))+1;
+  if(a==="link_guardar"){const o={"Nombre":d.nombre,"Enlace":d.enlace,"Tipo (Link/QR)":d.tipo,"Visible (Sí/No)":"Sí"};
+    const x=L.find(r=>r._fila==d.fila); x?Object.assign(x,o):L.push({_fila:nf(L),...o});}
+  if(a==="link_borrar") DATA.Links=L.filter(r=>r._fila!=d.fila);
+  if(a==="carpeta_crear") K.push({_fila:nf(K),"Orden":K.length+1,"Categoría":d.nombre,"Descripción breve":d.descripcion,[ENL]:d.enlace,"Visible (Sí/No)":"Sí",carpetaId:"demo"+Date.now(),archivos:[]});
+  if(a==="carpeta_editar") Object.assign(K.find(r=>r._fila==d.fila),{"Categoría":d.nombre,"Descripción breve":d.descripcion,[ENL]:d.enlace});
+  if(a==="carpeta_ocultar") K.find(r=>r._fila==d.fila)["Visible (Sí/No)"]="No";
+  if(a==="archivo_subir"){const c=K.find(r=>r.carpetaId===d.carpetaId);
+    c.archivos.unshift({id:"f"+Date.now()+Math.random(),nombre:d.nombre,tam:d.tam,fecha:new Date().toISOString(),ver:d.url,bajar:d.url});}
+  if(a==="archivo_borrar") K.forEach(c=>c.archivos=c.archivos.filter(f=>f.id!==d.id));
+  if(a==="noticia_crear") N.push({_fila:nf(N),"Fecha":d.fecha,"Título":d.titulo,"Resumen":d.resumen,"Enlace (opcional)":d.enlace,"Visible (Sí/No)":"Sí"});
+  if(a==="noticia_borrar") DATA.Noticias=N.filter(r=>r._fila!=d.fila);
+  if(a==="indicador_guardar") Object.assign(I.find(r=>r._fila==d.fila),d);
+}
+async function accion(a,d,ok){
+  try{ await enviar(a,d); await cargar(); render(); toast(ok||"Guardado"); return true; }
+  catch(e){ toast("Error: "+e.message); return false; }
+}
+
+/* ---------- formulario genérico ---------- */
+function formulario(titulo,campos,alGuardar){
+  const f=$("#dlg-f");
+  f.innerHTML=`<h3>${esc(titulo)}</h3>`+campos.map(c=>{
+    const v=esc(c.value||""), id="fld-"+c.k;
+    let inp;
+    if(c.type==="select") inp=`<select id="${id}" name="${c.k}">${c.options.map(o=>`<option${o==c.value?" selected":""}>${esc(o)}</option>`).join("")}</select>`;
+    else if(c.type==="textarea") inp=`<textarea id="${id}" name="${c.k}" rows="3">${v}</textarea>`;
+    else inp=`<input id="${id}" name="${c.k}" type="${c.type||"text"}" value="${v}"${c.req?" required":""} autocomplete="off">`;
+    return `<label for="${id}">${esc(c.label)}${inp}${c.help?`<span class="help">${esc(c.help)}</span>`:""}</label>`;
+  }).join("")+`<div class="err" id="dlg-err"></div><div class="row"><button type="button" class="btn" id="dlg-x">Cancelar</button><button class="btn primary" id="dlg-ok">Guardar</button></div>`;
+  $("#dlg").classList.add("on");
+  const first=f.querySelector("input,select,textarea"); if(first) first.focus();
+  $("#dlg-x").onclick=cerrarDlg;
+  f.onsubmit=async e=>{
+    e.preventDefault();
+    const v=Object.fromEntries(new FormData(f).entries());
+    for(const c of campos){ if(c.req&&!String(v[c.k]||"").trim()){ $("#dlg-err").textContent="Completa: "+c.label; return; } }
+    $("#dlg-ok").disabled=true; $("#dlg-ok").textContent="Guardando…";
+    const r=await alGuardar(v);
+    if(r===false){ $("#dlg-ok").disabled=false; $("#dlg-ok").textContent="Guardar"; }
+    else cerrarDlg();
+  };
+}
+function cerrarDlg(){$("#dlg").classList.remove("on");$("#dlg-f").innerHTML="";}
+$("#dlg").onclick=e=>{if(e.target.id==="dlg")cerrarDlg();};
+
+/* ---------- modo edición ---------- */
+function entrarEdicion(){
+  document.body.classList.add("editing");
+  $("#edit-msg").innerHTML=DEMO
+    ?'<b>Modo edición (demostración).</b> Puedes probar todo, pero los cambios no se guardan hasta conectar la planilla.'
+    :'<b>Modo edición activo.</b> Puedes agregar, editar o eliminar links, carpetas, archivos, noticias e indicadores.';
+}
+function salirEdicion(){document.body.classList.remove("editing");CLAVE="";try{sessionStorage.removeItem("clave")}catch(e){}}
+$("#editExit").onclick=salirEdicion;
+$("#editBtn").onclick=()=>{
+  if(document.body.classList.contains("editing")) return salirEdicion();
+  if(DEMO) return entrarEdicion();
+  formulario("Ingresar a modo edición",[{k:"clave",label:"Clave de edición",type:"password",req:true,help:"Solo la Gestora de Seguridad tiene esta clave."}],async v=>{
+    CLAVE=v.clave;
+    try{ await enviar("verificar",{}); }catch(e){ $("#dlg-err").textContent=e.message; CLAVE=""; return false; }
+    try{sessionStorage.setItem("clave",CLAVE)}catch(e){}
+    entrarEdicion();
+  });
+};
+try{ const k=sessionStorage.getItem("clave"); if(k&&!DEMO){CLAVE=k;entrarEdicion();} }catch(e){}
+
+function editarLink(r){
+  formulario(r?"Editar link":"Nuevo link",[
+    {k:"nombre",label:"Nombre",value:r&&r.Nombre,req:true},
+    {k:"enlace",label:"Enlace (URL)",type:"url",value:r&&r.Enlace,help:"Pega la dirección completa, comenzando con https://"},
+    {k:"tipo",label:"Mostrar como",type:"select",options:["Link","QR"],value:r?r["Tipo (Link/QR)"]:"Link"}
+  ],v=>accion("link_guardar",{fila:r&&r._fila,...v}));
+}
+function editarCarpeta(r){
+  formulario(r?"Editar carpeta":"Nueva carpeta",[
+    {k:"nombre",label:"Nombre de la carpeta",value:r&&r["Categoría"],req:true},
+    {k:"descripcion",label:"Descripción breve",value:r&&r["Descripción breve"]},
+    {k:"enlace",label:"Enlace de carpeta de Drive (opcional)",type:"url",value:r&&r[ENL],
+      help:r?"Pega aquí el enlace si quieres asociar otra carpeta de Drive.":"Si lo dejas vacío, se crea una carpeta nueva en Drive automáticamente."}
+  ],v=>accion(r?"carpeta_editar":"carpeta_crear",{fila:r&&r._fila,...v},r?"Carpeta actualizada":"Carpeta creada"));
+}
+
+/* ---------- render ---------- */
+function render(){
+  const d=DATA;
+  /* links */
+  const L=(d.Links||[]).filter(r=>r.Nombre&&visible(r));
+  $("#links-g").innerHTML=L.map(r=>{
+    const u=(r.Enlace||"").trim(), ok=/^https?:\/\//i.test(u), qr=/qr/i.test(r["Tipo (Link/QR)"]||"");
+    const body=`<span class="tag">${qr?"QR":"LINK"}</span><h3>${esc(r.Nombre)}</h3>`+
+      (ok?(qr?`<a href="${esc(u)}" target="_blank" rel="noopener" class="qr" data-u="${esc(u)}" aria-label="Abrir ${esc(r.Nombre)}"></a>`:"")
+          +`<a href="${esc(u)}" target="_blank" rel="noopener" style="font-weight:600;font-size:13.5px">Abrir enlace →</a>`
+         :`<span class="pend">Enlace pendiente.</span>`)
+      +`<div class="mini"><button data-a="le" data-f="${r._fila}">Editar</button><button class="del" data-a="lb" data-f="${r._fila}">Eliminar</button></div>`;
+    return `<div class="card lnk">${body}</div>`;
+  }).join("")+`<button class="card lnk add" data-a="ln">+ Nuevo link</button>`;
+  document.querySelectorAll(".qr[data-u]").forEach(el=>{
+    try{ new QRCode(el,{text:el.dataset.u,width:256,height:256,correctLevel:QRCode.CorrectLevel.M}); }
+    catch(e){ el.outerHTML='<span class="pend">No se pudo generar el QR.</span>'; }
+  });
+
+  /* indicadores */
+  const k=(d.Indicadores||[]).filter(r=>r.Indicador);
+  $("#kpis").innerHTML=k.length?k.map(r=>{
+    const v=num(r.Valor),m=num(r.Meta),pct=(!isNaN(v)&&!isNaN(m)&&m>0)?Math.min(100,v/m*100):null;
+    return `<div class="card kpi"><div class="lbl">${esc(r.Indicador)}</div>
+      <div class="val">${esc(r.Valor||"–")}<small>${esc(r.Unidad)}</small></div>
+      <div class="meta">${r.Meta?"Meta: "+esc(r.Meta)+" "+esc(r.Unidad)+" · ":""}${esc(r.Periodo)}</div>
+      ${pct!==null?`<div class="meter"><i style="width:${pct}%"></i></div>`:""}
+      <div class="mini" style="margin-top:10px"><button data-a="ie" data-f="${r._fila}">Editar</button></div></div>`;
+  }).join(""):'<div class="empty">Sin indicadores cargados.</div>';
+  $("#kpi-sub").innerHTML='Indicadores clave del periodo.'+(DEMO?' <span class="badge">Datos de ejemplo</span>':'');
+
+  /* noticias */
+  const n=(d.Noticias||[]).filter(r=>r["Título"]&&visible(r)).sort((a,b)=>String(b.Fecha).localeCompare(String(a.Fecha)));
+  $("#news").innerHTML=n.slice(0,9).map(r=>`<article class="card new">
+      <time>${esc(fecha(r.Fecha))}</time><h3>${esc(r["Título"])}</h3><p>${esc(r.Resumen)}</p>
+      ${/^https?:\/\//i.test(r["Enlace (opcional)"]||"")?`<p style="margin-top:8px"><a href="${esc(r["Enlace (opcional)"])}" target="_blank" rel="noopener">Ver más</a></p>`:""}
+      <div class="mini" style="margin-top:10px"><button class="del" data-a="nb" data-f="${r._fila}">Eliminar</button></div>
+    </article>`).join("")+`<button class="card new add" data-a="nn">+ Nueva noticia</button>`
+    +(n.length?"":'<div class="empty">Sin noticias publicadas.</div>');
+
+  pintarCats($("#q").value);
+}
+function cats(){return (DATA.Categorias||[]).filter(r=>r["Categoría"]&&visible(r)).sort((a,b)=>(+a.Orden||99)-(+b.Orden||99));}
+function pintarCats(q){
+  q=(q||"").toLowerCase();
+  const f=cats().filter(r=>(r["Categoría"]+" "+(r["Descripción breve"]||"")).toLowerCase().includes(q));
+  $("#cats").innerHTML=f.map(r=>{
+    const listo=!!r.carpetaId, nA=(r.archivos||[]).length;
+    return `<div class="card cat${listo?"":" off"}" data-a="co" data-f="${r._fila}" tabindex="0" role="button">
+      <span class="ico">${ICON}</span><h3>${esc(r["Categoría"])}</h3>
+      ${r["Descripción breve"]?`<p>${esc(r["Descripción breve"])}</p>`:""}
+      <span class="go">${listo?(nA?nA+" documento"+(nA>1?"s":"")+" →":"Ver documentos →"):"Carpeta pendiente"}</span>
+      <div class="mini"><button data-a="ce" data-f="${r._fila}">Editar</button><button class="del" data-a="cb" data-f="${r._fila}">Ocultar</button></div></div>`;
+  }).join("")+`<button class="card cat add" data-a="cn">+ Nueva carpeta</button>`
+  +(f.length?"":'<div class="empty">No hay categorías que coincidan.</div>');
+}
+$("#q").oninput=e=>pintarCats(e.target.value);
+
+/* ---------- clics ---------- */
+const porFila=(arr,f)=>(arr||[]).find(r=>String(r._fila)===String(f));
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-a]"); if(!b) return;
+  const a=b.dataset.a, f=b.dataset.f;
+  if(a!=="co") e.stopPropagation();
+  if(a==="co"){ if(!e.target.closest(".mini")) abrir(porFila(DATA.Categorias,f)); return; }
+  if(a==="ln") editarLink(null);
+  if(a==="le") editarLink(porFila(DATA.Links,f));
+  if(a==="lb") confirmar("¿Eliminar este link?",()=>accion("link_borrar",{fila:+f},"Link eliminado"));
+  if(a==="cn") editarCarpeta(null);
+  if(a==="ce") editarCarpeta(porFila(DATA.Categorias,f));
+  if(a==="cb") confirmar("¿Ocultar esta carpeta de la página? Sus archivos siguen en Drive.",()=>accion("carpeta_ocultar",{fila:+f},"Carpeta oculta"));
+  if(a==="nn") formulario("Nueva noticia",[
+      {k:"fecha",label:"Fecha",type:"date",value:hoy(),req:true},
+      {k:"titulo",label:"Título",req:true},
+      {k:"resumen",label:"Resumen",type:"textarea"},
+      {k:"enlace",label:"Enlace (opcional)",type:"url"}],v=>accion("noticia_crear",v,"Noticia publicada"));
+  if(a==="nb") confirmar("¿Eliminar esta noticia?",()=>accion("noticia_borrar",{fila:+f},"Noticia eliminada"));
+  if(a==="ie"){ const r=porFila(DATA.Indicadores,f); formulario("Editar indicador",[
+      {k:"Indicador",label:"Indicador",value:r.Indicador,req:true},
+      {k:"Valor",label:"Valor",value:r.Valor},
+      {k:"Unidad",label:"Unidad",value:r.Unidad},
+      {k:"Meta",label:"Meta",value:r.Meta},
+      {k:"Periodo",label:"Periodo",value:r.Periodo}],v=>accion("indicador_guardar",{fila:+f,...v},"Indicador actualizado")); }
+  if(a==="fb") confirmar("¿Eliminar este archivo? Se enviará a la papelera de Drive.",async()=>{ if(await accion("archivo_borrar",{id:b.dataset.id},"Archivo eliminado")) abrir(actual()); });
+});
+document.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target.matches(".cat[data-a=co]")){e.preventDefault();e.target.click();} });
+function confirmar(txt,fn){
+  const f=$("#dlg-f");
+  f.innerHTML=`<h3>${esc(txt)}</h3><div class="row"><button type="button" class="btn" id="dlg-x">Cancelar</button><button class="btn primary" id="dlg-ok">Sí, continuar</button></div>`;
+  $("#dlg").classList.add("on"); $("#dlg-x").onclick=cerrarDlg;
+  f.onsubmit=async e=>{e.preventDefault();$("#dlg-ok").disabled=true;await fn();cerrarDlg();};
+}
+
+/* ---------- panel de documentos ---------- */
+let abierta=null;
+const actual=()=>porFila(DATA.Categorias,abierta);
+function abrir(r){
+  if(!r) return; abierta=r._fila;
+  $("#p-title").textContent=r["Categoría"];
+  const link=r[ENL]||"", open=$("#p-open");
+  if(/^https?:\/\//.test(link)){open.style.display="";open.href=link;} else open.style.display="none";
+  const A=r.archivos||[];
+  $("#p-body").innerHTML=(r.carpetaId?`<div class="upl"><label class="btn primary" for="up">Subir archivos<input id="up" type="file" multiple></label>
+      <span class="prog" id="prog">Cualquier formato, hasta 25 MB por archivo. Si subes un archivo con el mismo nombre, elimina el antiguo para dejar solo la versión vigente.</span></div>`:"")
+    +(A.length?`<ul class="files">${A.map(f=>`<li><span class="fi">${esc(ext(f.nombre))}</span>
+        <span class="fn"><b>${esc(f.nombre)}</b><small>${esc(tam(f.tam))} · actualizado ${esc(fecha(f.fecha))}</small></span>
+        <a class="btn" href="${esc(f.ver)}" target="_blank" rel="noopener">Ver</a>
+        <a class="btn primary" href="${esc(f.bajar)}" target="_blank" rel="noopener" download>Descargar</a>
+        <span class="mini"><button class="del" data-a="fb" data-id="${esc(f.id)}">Eliminar</button></span></li>`).join("")}</ul>`
+      :`<div class="note">${r.carpetaId?"Esta carpeta aún no tiene documentos.":"Esta carpeta aún no está asociada a Drive. Usa Editar para pegar el enlace o crearla."}</div>`);
+  const up=$("#up"); if(up) up.onchange=()=>subir([...up.files],r);
+  $("#panel").classList.add("on"); $("#p-close").focus();
+}
+async function subir(files,r){
+  const pr=$("#prog"); let n=0;
+  for(const file of files){
+    n++;
+    if(file.size>25*1048576){ toast(file.name+" supera 25 MB"); continue; }
+    pr.textContent=`Subiendo ${n} de ${files.length}: ${file.name}…`;
+    try{
+      if(DEMO){ demo("archivo_subir",{carpetaId:r.carpetaId,nombre:file.name,tam:file.size,url:URL.createObjectURL(file)}); }
+      else{
+        const b64=await new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(",")[1]);fr.onerror=ko;fr.readAsDataURL(file);});
+        await enviar("archivo_subir",{carpetaId:r.carpetaId,nombre:file.name,tipo:file.type,base64:b64});
+      }
+    }catch(e){ toast("Error al subir "+file.name+": "+e.message); }
+  }
+  try{ await cargar(); }catch(e){}
+  render(); abrir(actual()); toast("Archivos subidos");
+}
+function cerrar(){$("#panel").classList.remove("on");$("#p-body").innerHTML="";abierta=null;}
+$("#p-close").onclick=cerrar;
+$("#panel").onclick=e=>{if(e.target.id==="panel")cerrar();};
+addEventListener("keydown",e=>{if(e.key==="Escape"){ if($("#dlg").classList.contains("on")) cerrarDlg(); else cerrar(); }});
+
+cargar().then(render).catch(e=>{
+  console.warn(e); DATA=JSON.parse(JSON.stringify(EJEMPLO)); render();
+  toast("No se pudo leer la planilla; se muestran datos de ejemplo.");
+});
+})();
+</script>
+</body>
+</html>

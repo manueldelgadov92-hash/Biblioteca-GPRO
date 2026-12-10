@@ -48,6 +48,18 @@ function filas_(n) {
           .filter(o => Object.keys(o).some(k => k !== "_fila" && o[k] !== ""));
 }
 function encabezados_(n) { return hoja_(n).getRange(1, 1, 1, hoja_(n).getLastColumn()).getValues()[0]; }
+function asegurarColumna_(n, col) {
+  const h = encabezados_(n);
+  if (h.indexOf(col) < 0) hoja_(n).getRange(1, h.length + 1).setValue(col);
+}
+function carpetaFotos_() {
+  const raiz = DriveApp.getFolderById(PropertiesService.getScriptProperties().getProperty("RAIZ"));
+  const it = raiz.getFoldersByName("Fotos noticias");
+  if (it.hasNext()) return it.next();
+  const f = raiz.createFolder("Fotos noticias");
+  f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  return f;
+}
 function agregarFila_(n, obj) {
   const h = encabezados_(n);
   hoja_(n).appendRow(h.map(k => obj[k] !== undefined ? obj[k] : ""));
@@ -159,8 +171,17 @@ function doPost(e) {
     else if (a === "subcarpeta_borrar") DriveApp.getFolderById(d.id).setTrashed(true);
     else if (a === "archivo_borrar") DriveApp.getFileById(d.id).setTrashed(true);
 
-    else if (a === "noticia_crear") agregarFila_("Noticias", { "Fecha": d.fecha, "Título": d.titulo,
-        "Resumen": d.resumen, "Enlace (opcional)": d.enlace || "", "Visible (Sí/No)": "Sí" });
+    else if (a === "noticia_crear") {
+      let imagen = "";
+      if (d.imagen && d.imagen.base64) {
+        const f = carpetaFotos_().createFile(Utilities.newBlob(Utilities.base64Decode(d.imagen.base64), "image/jpeg", d.imagen.nombre || "foto.jpg"));
+        f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+        imagen = f.getId();
+      }
+      asegurarColumna_("Noticias", "Imagen");
+      agregarFila_("Noticias", { "Fecha": d.fecha, "Título": d.titulo, "Resumen": d.resumen,
+        "Enlace (opcional)": d.enlace || "", "Visible (Sí/No)": "Sí", "Imagen": imagen });
+    }
     else if (a === "noticia_borrar") hoja_("Noticias").deleteRow(d.fila);
 
     else if (a === "indicador_guardar") {

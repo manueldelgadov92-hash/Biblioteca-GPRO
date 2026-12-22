@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RF 02 Trabajo en altura · Gerencia de Proyectos</title>
+<meta name="description" content="Riesgo de Fatalidad 02, Trabajo en altura: controles críticos, verificación en terreno, indicadores y documentos de la Gerencia de Proyectos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  /* =====================================================================
+     CONTENIDO EDITABLE: todo lo que cambia con el tiempo está aquí.
+     API_URL es la misma de la Biblioteca GPRO. Esta página solo la LEE:
+     muestra los documentos cuyo nombre o carpeta diga "RF 2" o "RF 02".
+     ===================================================================== */
+  window.CONFIG = {
+    API_URL: "https://script.google.com/macros/s/AKfycbz4r28uwH97DoErnV-GFsFsOYExW7i9S2_pGRO59jUDxRaXGhOOLaav-BUOhsauoOrrYg/exec",
+    BIBLIOTECA: "https://manueldelgadov92-hash.github.io/Biblioteca-GPRO/",
+
+    INDICADORES: [
+      {nombre:"Implementación RF 02 en Proyectos", valor:"97", unidad:"%", pct:97, nota:"56 requisitos en Sí, 2 en No · corte 22-12-2026"},
+      {nombre:"Implementación RF 02 en la División", valor:"97", unidad:"%", pct:97, nota:"1.050 requisitos en Sí, 37 en No · corte 22-12-2026"},
+      {nombre:"Tarjetas Verdes RF 02, División", valor:"391", unidad:"", nota:"Acumulado 2026 al 9 de diciembre"},
+      {nombre:"Reportes de Peligro RF 02, División", valor:"758", unidad:"", nota:"Acumulado 2026 al 9 de diciembre"}
+    ],
+
+    DESVIACIONES: [
+      {fecha:"2026-11-23", titulo:"Mantenimiento de líneas de distribución", empresa:"BERLIAM · Servicios y Suministros", control:"Línea Base",
+       texto:"La empresa principal no acreditó control, verificación ni trazabilidad en terreno de la Línea Base RF 02 de su subcontratista. Se detuvieron los trabajos.",
+       enlace:"https://drive.google.com/file/d/1ekuEJGxtcAlxJa4sXPo71bJG0RvgVKCy/view"},
+      {fecha:"2026-11-21", titulo:"Montaje de pasillos en plataforma spreader", empresa:"FAM · Proyectos, Botadero Ripios", control:"CCM2",
+       texto:"Se usaron barandas como puntos de anclaje y fajas sin certificación ni cubrecantos, con anclajes a nivel de los pies. Se detuvieron los trabajos.",
+       enlace:"https://drive.google.com/file/d/1tfjtG4CUSsT5mtO1A-z-MRSEJVMEUNOY/view"}
+    ],
+
+    /* Fuente: estándar SIGO-ECC-003-02, versión 002, vigencia 05-12-2025.
+       "req" son los requerimientos del dueño/a de control: [nombre, evidencia, monitoreo].
+       El requerimiento N° 1 corresponde a la carpeta EV 1, el 2 a EV 2, etc. */
+    CONTROLES: [
+      {cod:"CCP1", nombre:"Plataformas y superficies de trabajo estables e íntegras",
+       resumen:"Las plataformas soportan las cargas previstas sin colapsar ni perder estabilidad durante su uso.",
+       trabajador:["Antes de usar esta plataforma/superficie: ¿Está inspeccionada y aprobada (ej. tarjeta verde), se observa estable y sin defectos evidentes, y me aseguraré de no exceder su capacidad de carga?"],
+       supervisor:["Respecto a las plataformas/superficies en mi área hoy: ¿He confirmado que cada una en uso fue debidamente inspeccionada y aprobada por el trabajador, que presenta estabilidad estructural visible y que se está utilizando sin exceder su capacidad de carga establecida?"],
+       ejecutivo:["¿Existe un sistema trazable que asegure y respalde la integridad de plataformas móviles o fijas en terreno?"],
+       req:[["Documentación que respalda el diseño, ingeniería y componentes","Memorias de cálculo, planos firmados, certificados de componentes, capacidad de carga e informes de verificación visual.","Semestral"],
+            ["Evidencias del correcto montaje, instalación y preparación inicial","Personal capacitado en montaje u operación, verificación de la superficie de apoyo y acta de entrega de la plataforma.","Semanal"],
+            ["Registros de inspecciones y gestión de estado operativo","Checklists pre-uso firmados, informes de inspección periódica y tarjetas de estado (Verde/Roja) visibles.","Cada vez"],
+            ["Verificación del cumplimiento de la capacidad de carga","Registros de carga o señalética de capacidad máxima, y verificación en terreno de que no se excede.","Cada vez"],
+            ["Registros de mantenimiento de la plataforma móvil","Reparaciones o ajustes tras fallas detectadas, con validación antes de volver al uso.","Anual"]]},
+      {cod:"CCP2", nombre:"Personal acreditado realiza trabajos en altura",
+       resumen:"Toda persona que sube tiene formación aprobada, evaluación médica vigente y credencial que la autoriza.",
+       trabajador:["¿Me encuentro acreditado y autorizado para trabajar en altura?"],
+       supervisor:["¿Todo el personal en la tarea está acreditado y autorizado, con examen médico vigente y en condiciones físicas y psicológicas aptas para trabajar en altura?","¿He gestionado el permiso para trabajo en altura?"],
+       ejecutivo:["¿Se asegura que solo personal acreditado y con aptitud vigente realiza trabajos en altura?"],
+       req:[["Curso teórico-práctico en trabajos en altura","Aprobación de cursos de trabajadores y supervisores, con entrenamiento práctico en torre.","Semestral"],
+            ["Evaluación médica vigente y compatible","Examen para trabajo en altura física de una entidad reconocida, con resultado «Apto».","Mensual"],
+            ["Credencial interna vigente","Credencial entregada tras verificar los requisitos de capacitación y salud.","Mensual"],
+            ["Registro consolidado del personal autorizado","Base de datos actualizada de capacitación, salud y autorización de cada persona.","Semestral"],
+            ["Licencia y autorización para operadores de plataformas móviles","Licencia municipal y autorización interna específica para el equipo.","Mensual"],
+            ["Instrucción en procedimiento de trabajo en altura","Instrucción en permiso y procedimiento: SPDC y anclajes, plataformas, herramientas y emergencia en suspensión.","Semestral"]]},
+      {cod:"CCM1", nombre:"Uso correcto de sistema personal para detención de caídas (SPDC)",
+       resumen:"SPDC certificado, inspeccionado, ajustado y conectado siempre que exista exposición a caída desde más de 1,8 metros.",
+       trabajador:["¿Estoy usando un SPDC completo, ajustado, chequeado, y conectado a un punto de anclaje aprobado por mi supervisor y adecuado a la tarea? (Ej: ignífugo, dieléctrico u otro según corresponda)"],
+       supervisor:["¿Todos los trabajadores expuestos a caída mayor a 1,8 m están usando el SPDC correctamente, conectado a un punto de anclaje inspeccionado y validado?"],
+       ejecutivo:["¿Se confirma que los sistemas personales de detención de caídas están certificados, inspeccionados y correctamente utilizados en terreno?"],
+       req:[["Certificación del SPDC y sus componentes","Arnés, estrobo, absorbedor y conectores certificados por norma chilena o internacional y registrados.","Semestral"],
+            ["Inspección periódica por personal autorizado","Revisión visual pre-uso del trabajador y revisión semestral de un inspector, registradas en la ficha del equipo.","Mensual"],
+            ["Adecuación del SPDC a la tarea","Componentes certificados y compatibles con la tarea y la distancia de caída.","Cada vez"],
+            ["Uso correcto del arnés y conexión segura","Arnés ajustado, conector en un punto seguro y procedimiento que lo regule.","Cada vez"],
+            ["Control del vencimiento del equipo","Registro con fechas de ingreso, vencimiento y baja. No se usan equipos vencidos ni dañados.","Mensual"]]},
+      {cod:"CCM2", nombre:"Conexión a punto de anclaje certificado",
+       resumen:"El SPDC se conecta solo a anclajes o líneas de vida certificados, inspeccionados e identificados. Barandas y tuberías no son anclajes.",
+       trabajador:["¿Estoy conectado a un punto de anclaje identificado y validado para detención de caídas?"],
+       supervisor:["¿Los puntos de anclaje utilizados hoy están certificados, inspeccionados y cumplen con la norma de resistencia?"],
+       ejecutivo:["¿Se asegura que los puntos de anclaje cuentan con certificación vigente y son verificados en terreno antes del uso?"],
+       req:[["Certificación y validación de puntos de anclaje","Certificado de fábrica e instalación validada por un profesional competente.","Semestral"],
+            ["Diseño por profesional competente (estructural)","Memoria de cálculo o plano. Toda línea de vida, temporal o permanente, certificada.","Trimestral"],
+            ["Inspección documentada y periódica","Programa formal de inspección visual y técnica, con registros por punto de anclaje.","Trimestral"],
+            ["Identificación clara en terreno","Cada punto identificado con su resistencia, vigencia y número.","Mensual"],
+            ["Sistema de control de vigencia y mantenimiento","Registro con última inspección, próxima revisión y responsable.","Trimestral"],
+            ["Instrucción al personal sobre puntos de conexión seguros","Personal instruido para reconocer anclajes seguros y estructuras no aptas.","Anual"]]},
+      {cod:"CCM3", nombre:"Capacidad de rescate en suspensión",
+       resumen:"Hay un plan de rescate operativo, con equipos en el lugar y personal entrenado para actuar en el menor tiempo posible.",
+       trabajador:["¿Sabría qué hacer de forma inmediata, si un compañero o yo quedamos suspendidos en altura?"],
+       supervisor:["¿Está disponible el equipo de rescate y me he coordinado con la brigada local para asegurar respuesta en caso de caída con suspensión? (En trabajos remotos, debe haber personal entrenado y equipo en el lugar)"],
+       ejecutivo:["¿Se dispone de un plan de rescate probado y recursos disponibles en el lugar de trabajo y se han realizado los simulacros planificados?"],
+       req:[["Plan de rescate documentado y específico","Documento por tarea con procedimiento, roles, medios y tiempo de respuesta.","Semestral"],
+            ["Equipamiento de rescate disponible e inspeccionado","Equipos y medios de rescate disponibles en el lugar de trabajo.","Semestral"],
+            ["Personal entrenado para ejecutar rescates","Registro de entrenamiento teórico y práctico, incluido el sistema antitrauma.","Semestral"],
+            ["Simulacros y validación de tiempos de respuesta","Registros de ejercicios que validen el tiempo máximo de rescate.","Trimestral"],
+            ["Difusión y comunicación del plan de rescate","Plan comunicado al equipo antes de iniciar las tareas en altura.","Trimestral"]]}
+    ],
+
+    OTROS_CONTROLES: [
+      ["CP1","Gestión del cambio para modificaciones que afecten trabajos en altura"],
+      ["CP2","Áreas de tránsito y desplazamiento libres y despejadas"],
+      ["CP3","Iluminación suficiente y continua (mínimo 200 lux)"],
+      ["CP4","Segregación física efectiva del área de trabajo"],
+      ["CP5","Evaluación y suspensión por condiciones climáticas adversas"],
+      ["CM1","Sistema antitrauma en arnés de cuerpo completo"]
+    ],
+
+    /* CARPETAS del OneDrive "RF 02 Trabajos en Altura".
+       Archivo con "url": se descarga desde esta página (carpeta rf02/ del repositorio).
+       Archivo sin "url": abre su carpeta en OneDrive y pide permiso de acceso. */
+    ONEDRIVE: "https://cydingenierialtda-my.sharepoint.com/personal/luribe_cydingenieria_cl/_layouts/15/onedrive.aspx?ga=1&id=",
+    ONEDRIVE_RAIZ: "/personal/luribe_cydingenieria_cl/Documents/Gerencia de Proyectos 2026/008 Riesgos de Fatalidad GPRO/RF 02 Trabajos en Altura",
+    CARPETAS: [
+      {nombre:"Afiches", texto:"Material gráfico para difundir los controles", archivos:[
+        {nombre:"Afiche CCP1 y CCP2.jpeg", url:"rf02/afiche-ccp1-ccp2.jpeg"}]},
+      {nombre:"Controles Pendientes", texto:"Brechas de implementación por empresa", archivos:[
+        {nombre:"261027 Controles pendientes de Implementación.xlsx"},
+        {nombre:"Analisis_RF02_Trabajo_en_Altura.xlsx"},
+        {nombre:"Controles pendientes de Implementación.xlsx"},
+        {nombre:"RF02_Altura_Fisica_Controles_Pendientes.xlsx"}]},
+      {nombre:"Formato Carpeta Empresas RF02", texto:"Estructura de evidencias que arma cada empresa", evidencias:true, archivos:[
+        {nombre:"Formato Carpeta Empresas RF02.zip", url:"rf02/formato-carpeta-empresas-rf02.zip", nota:"Carpetas vacías listas para completar"}]},
+      {nombre:"Formatos", texto:"Plantillas de presentación", archivos:[
+        {nombre:"Due Dilinge.pptx"}]},
+      {nombre:"Levantamiento de Puntos de Anclajes", texto:"Catastro e invitación a reportar anclajes", archivos:[
+        {nombre:"Levantamiento puntos de anclajes RF 02.png", url:"rf02/levantamiento-puntos-de-anclaje.png", nota:"Afiche con código QR del formulario"},
+        {nombre:"Levantamiento de Puntos de Anclaje – Trabajos en Altura.xlsx"}]},
+      {nombre:"Presentaciones Mensuales RF02", texto:"Informes de gestión por mes", carpetas:[
+        {nombre:"07 Julio", archivos:[{nombre:"Informe RF02 Julio 2026.pptx"}]},
+        {nombre:"08 Agosto", archivos:[{nombre:"Informe RF02 Agosto 2026.pptx"}]},
+        {nombre:"09 Septiembre"},
+        {nombre:"10 Octubre", archivos:[
+          {nombre:"Control_Compromisos_RF_2026-10-19.xlsx"},
+          {nombre:"Correo de CyD Ingenieria - Levantamiento de Brechas Riesgo de Fatalidad GPRO.pdf"},
+          {nombre:"Informe RF02 Octubre 2026.pptx"},
+          {nombre:"RF-02_Comite_Ejecutivo.pptx"},
+          {nombre:"RF-02_Evaluacion_Integral_Trabajo_en_Altura.xlsx"}]}]},
+      {nombre:"RF02 Fall Protection Market", texto:"Estándar, guías, permiso y capacitación", archivos:[
+        {nombre:"RF02 Trabajo en altura v002.pdf", nota:"Estándar SIGO-ECC-003-02"},
+        {nombre:"GUI-GSSO-DPR-015_Guía_técnica_de_trabajos_en_altura_física_REV.2.pdf"},
+        {nombre:"Permiso de trabajo en altura REV.1.pdf", url:"rf02/permiso-trabajo-en-altura-rev1.pdf", nota:"Formulario en blanco"},
+        {nombre:"SIGO-ET-018 Estándar técnico de capacitación en Seguridad y Salud Ocupacional.pdf"},
+        {nombre:"SIGO-F-055 Matriz de Capacitación.xlsx"},
+        {nombre:"REG-GG-SGC-0006-v9 Estándar Técnico y Matriz de Capacitación en SSO.docx"},
+        {nombre:"Lista verificación de aprobacion OTEC REV.1xlsx.pdf"},
+        {nombre:"DRT-GPRO-027-2025 REQUISITOS VALIDACIÓN DE CAPACITACIONES RC N2.pdf"},
+        {nombre:"DRT-GSSO-102-2026 Envía Estándar de capacitación ADC.pdf"}]}
+    ],
+
+    LINKS: [
+      {nombre:"Biblioteca GPRO", texto:"Página principal con todos los documentos", url:"https://manueldelgadov92-hash.github.io/Biblioteca-GPRO/"},
+      {nombre:"RIT Digital", texto:"Registro de la Reunión de Inicio de Turno", url:"https://rit-app.vercel.app/"},
+      {nombre:"Implementación RF", texto:"Avance por gerencia, contrato y RF", url:"https://gsso-drt.github.io/Reporte-Implementacion-RF.html"},
+      {nombre:"Foco de Gestión Preventiva", texto:"Informe quincenal de la División", url:"https://gsso-drt.github.io/Foco-Gestion-Preventiva.html"}
+    ]
+  };
+</script>
+<style>
+:root{
+  --bg:#fbfaf9; --surface:#ffffff; --surface-2:#fff3ec; --text:#1d1a18; --muted:#6e625b;
+  --line:#f0e0d6; --brand:#df5a14; --brand-2:#b8430a; --brand-soft:#fde9dd; --ok:#1d7a46;
+  --hero-a:#ef6a1f; --hero-b:#c8470c;
+  --shadow:0 1px 2px rgba(60,30,10,.06),0 4px 16px rgba(60,30,10,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#151110; --surface:#1f1916; --surface-2:#2a211d; --text:#f6eee9; --muted:#b9aaa1;
+    --line:#3a2e28; --brand:#ff7a33; --brand-2:#c95314; --brand-soft:#3a2418; --ok:#4cc184;
+    --hero-a:#c9500f; --hero-b:#8a3307;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#151110; --surface:#1f1916; --surface-2:#2a211d; --text:#f6eee9; --muted:#b9aaa1;
+  --line:#3a2e28; --brand:#ff7a33; --brand-2:#c95314; --brand-soft:#3a2418; --ok:#4cc184;
+  --hero-a:#c9500f; --hero-b:#8a3307;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--brand)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;flex:none;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.brand-t{font-weight:700;line-height:1.2}
+.brand-s{font-size:12.5px;color:var(--muted)}
+nav.menu{margin-left:auto;display:flex;gap:4px}
+nav.menu a{text-decoration:none;color:var(--muted);font-weight:500;padding:8px 12px;border-radius:8px}
+nav.menu a:hover{background:var(--surface-2);color:var(--text)}
+.theme-btn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;padding:7px 10px;cursor:pointer;font:inherit}
+.hero{background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:#fff}
+.hero .wrap{padding:40px 16px 44px;display:flex;align-items:center;gap:24px}
+.hero .txt{flex:1;min-width:0}
+.hero-logo{width:clamp(110px,18vw,190px);height:auto;flex:none;border-radius:50%;background:#fff;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em}
+.hero p{margin:0;max-width:640px;opacity:.88;font-size:16px}
+.hero .bar{width:56px;height:4px;background:#fff;border-radius:2px;margin-bottom:18px}
+section{padding:40px 0}
+section h2{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+.sec-sub{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.kpi{padding:18px}
+.kpi .lbl{color:var(--muted);font-size:13px;font-weight:500}
+.kpi .val{font-size:30px;font-weight:700;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.kpi .val small{font-size:15px;color:var(--muted);font-weight:500;margin-left:4px}
+.kpi .meta{font-size:12.5px;color:var(--muted)}
+.meter{height:6px;background:var(--surface-2);border-radius:3px;margin-top:10px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok)}
+.news{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.new{padding:18px;overflow:hidden}
+.new .foto{display:block;margin:-18px -18px 14px;width:calc(100% + 36px);aspect-ratio:16/9;object-fit:cover;background:var(--surface-2)}
+.new time{font-size:12.5px;color:var(--brand-2);font-weight:600}
+.new h3{margin:6px 0;font-size:16px}
+.new p{margin:0;color:var(--muted)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.search{flex:1;min-width:220px;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit}
+.cats{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.cat{padding:18px;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:8px;transition:transform .12s,border-color .12s}
+.cat:hover,.cat:focus-visible{transform:translateY(-2px);border-color:var(--brand);outline:none}
+.cat .ico{width:42px;height:42px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center}
+.cat h3{margin:0;font-size:16px}
+.cat p{margin:0;color:var(--muted);font-size:13.5px}
+.cat .go{margin-top:auto;color:var(--brand);font-weight:600;font-size:13.5px}
+.cat.off{opacity:.6}
+.empty{color:var(--muted);padding:20px}
+.panel{position:fixed;inset:0;z-index:50;display:none;background:rgba(5,12,20,.55);padding:16px}
+.panel.on{display:flex;align-items:center;justify-content:center}
+.panel .box{background:var(--surface);border-radius:14px;width:min(1000px,100%);height:min(86vh,820px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.panel header{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.panel header h3{margin:0;font-size:17px;flex:1}
+.btn{border:1px solid var(--line);background:var(--surface-2);color:var(--text);border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit;text-decoration:none;font-weight:500;white-space:nowrap}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.panel iframe{flex:1;border:0;width:100%;background:#fff}
+.panel .note{padding:24px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:24px 0;margin-top:20px}
+.badge{display:inline-block;font-size:12px;padding:3px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-weight:600}
+@media (max-width:720px){
+  nav.menu{display:none}
+  .hero .wrap{padding:28px 16px 32px;gap:14px}
+  .hero-logo{width:96px}
+  .panel{padding:0}.panel .box{height:100%;border-radius:0}
+  .panel header{flex-wrap:wrap}
+}
+.links{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.lnk{padding:18px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit}
+.lnk .tag{align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:6px;background:var(--brand-2);color:#fff}
+.lnk h3{margin:0;font-size:16px}
+.qr{width:132px;height:132px;padding:6px;background:#fff;border-radius:8px;border:1px solid var(--line)}
+.qr img,.qr canvas{width:100%!important;height:100%!important}
+.pend{color:var(--muted);font-size:13.5px}
+.edit-btn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;padding:7px 12px;cursor:pointer;font:inherit;font-weight:500}
+body.editing .edit-btn{background:var(--brand-2);border-color:var(--brand-2);color:#fff}
+.edit-bar{display:none;background:#fff4e8;color:#7a3d0a;border-bottom:1px solid #f3cfa8;font-size:14px}
+body.editing .edit-bar{display:block}
+.edit-bar .wrap{padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.add{border:2px dashed var(--line);background:transparent;box-shadow:none;align-items:center;justify-content:center;text-align:center;color:var(--brand);font-weight:600;min-height:150px;text-decoration:none;display:none}
+body.editing .add{display:flex}
+.mini{display:none;gap:6px;flex-wrap:wrap}
+body.editing .mini{display:flex}
+.mini button{border:1px solid var(--line);background:var(--surface-2);color:var(--text);border-radius:7px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.mini button.del{color:#b42318}
+.files{list-style:none;margin:0;padding:8px 16px 16px;overflow:auto;flex:1}
+.files li{display:flex;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.files .fi{width:38px;height:38px;border-radius:8px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:11px;font-weight:700;flex:none;text-transform:uppercase}
+.files .fn{flex:1;min-width:160px}
+.files .fn b{display:block;font-weight:600;overflow-wrap:anywhere}
+.files .fn small{color:var(--muted)}
+.upl{display:none;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--surface-2);gap:10px;align-items:center;flex-wrap:wrap}
+body.editing .upl{display:flex}
+.upl label{cursor:pointer}
+.upl input{display:none}
+.prog{font-size:13px;color:var(--muted);flex:1;min-width:200px}
+.dlg{position:fixed;inset:0;z-index:60;display:none;background:rgba(5,12,20,.55);padding:16px;align-items:center;justify-content:center}
+.dlg.on{display:flex}
+.dlg form{background:var(--surface);border-radius:14px;width:min(480px,100%);padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 60px rgba(0,0,0,.35);max-height:92vh;overflow:auto}
+.dlg h3{margin:0;font-size:18px}
+.dlg label{display:flex;flex-direction:column;gap:5px;font-weight:500;font-size:14px}
+.dlg input,.dlg select,.dlg textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.dlg .help{font-weight:400;color:var(--muted);font-size:12.5px}
+.dlg .row{display:flex;gap:10px;justify-content:flex-end}
+.dlg .err{color:#b42318;font-size:13.5px;min-height:1em}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#14202e;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:70;display:none}
+button.add{font:inherit;cursor:pointer}
+
+/* ---------- propio de la página RF 02 ---------- */
+:root{--bad:#b42318;--bad-soft:#fde8e6}
+:root[data-theme="dark"]{--bad:#ff8a7d;--bad-soft:#3d1d1a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bad:#ff8a7d;--bad-soft:#3d1d1a}}
+section{scroll-margin-top:64px}
+a:focus-visible,button:focus-visible,input:focus-visible+span{outline:3px solid var(--brand);outline-offset:2px}
+.brand-link{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none}
+.facts{display:grid;grid-template-columns:1fr 1fr;margin-bottom:28px}
+.facts div{padding:18px}
+.facts div+div{border-left:1px solid var(--line)}
+.facts dt,.facts dd{margin:0}
+.facts dt{color:var(--muted);font-size:13px;font-weight:500}
+.facts dd{font-weight:600;font-size:17px;margin-top:4px}
+.grp{font-size:16px;margin:0 0 4px}
+.grp-s{color:var(--muted);margin:0 0 14px;font-size:14px}
+.ctrls{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-bottom:28px}
+.ctrl{padding:18px}
+.code{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px;background:var(--brand-soft);color:var(--brand-2)}
+:root[data-theme="dark"] :is(.code,.new time){color:var(--brand)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) :is(.code,.new time){color:var(--brand)}}
+.ctrl h4{margin:10px 0 6px;font-size:16px;line-height:1.35}
+.ctrl p{margin:0;color:var(--muted)}
+.check{overflow:hidden}
+.check fieldset{border:0;margin:0;padding:18px;border-bottom:1px solid var(--line);min-width:0}
+.check legend{float:left;width:100%;padding:0;font-weight:600;margin-bottom:6px}
+.check legend .code{margin-right:8px}
+.q{clear:both;display:flex;align-items:center;gap:16px;padding:8px 0}
+.q>span{flex:1;min-width:0}
+.opts{display:flex;gap:6px;flex:none}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts span{display:block;min-width:52px;text-align:center;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:500;white-space:nowrap}
+.opts input:checked+.si{background:#1d7a46;border-color:#1d7a46;color:#fff}
+.opts input:checked+.no{background:#b42318;border-color:#b42318;color:#fff}
+.opts input:checked+.na{background:var(--muted);border-color:var(--muted);color:var(--surface)}
+.result{position:sticky;bottom:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;background:var(--surface-2)}
+.result p{margin:0;flex:1;min-width:220px;font-weight:600}
+.result.bad{background:var(--bad-soft)} .result.bad p{color:var(--bad)}
+.result.good p{color:var(--ok)}
+.src{color:var(--muted);font-size:13px;margin:14px 0 0}
+.new .who{font-size:13.5px;margin-bottom:8px}
+.new .code{float:right}
+.docs{padding:0;overflow:hidden}
+.docs .files{padding:4px 16px}
+.docs .files li:last-child{border-bottom:0}
+.lnk p{margin:0;color:var(--muted);font-size:13.5px}
+.otros{list-style:none;margin:8px 0 24px;padding:0;display:grid;gap:6px 24px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));font-size:14px}
+.otros b{display:inline-block;min-width:36px;color:var(--brand)}
+#otros-t{margin-top:24px;color:var(--text);font-size:16px;font-weight:600}
+.alcance{margin-bottom:0}.alcance p{margin:0;color:var(--muted);font-size:14px}
+.roles{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.miga{border:0;background:none;padding:0;font:inherit;color:var(--muted);cursor:pointer;text-decoration:underline}
+.panel header h3{overflow-wrap:anywhere}
+.files .ev{width:auto;min-width:46px;padding:0 6px;text-transform:none;font-size:12px}
+.badge.gris{background:var(--surface-2);color:var(--muted)}
+@media (max-width:720px){
+  .panel header h3{flex-basis:100%}
+  .facts{grid-template-columns:1fr}
+  .facts div+div{border-left:0;border-top:1px solid var(--line)}
+  .q{flex-direction:column;align-items:stretch;gap:8px;padding:12px 0}
+  .opts label{flex:1}
+  .brand-s{display:none}
+  .top .wrap{gap:10px}
+  .theme-btn{margin-left:auto}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header.top,.result button,#links{display:none}.result{position:static}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand-link" id="home">
+      <span class="logo">GP</span>
+      <span>
+        <span class="brand-t" style="display:block">Gerencia de Proyectos</span>
+        <span class="brand-s">Volver a la Biblioteca documental</span>
+      </span>
+    </a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#controles">Controles</a>
+      <a href="#verificacion">Verificación</a>
+      <a href="#carpetas">Carpetas</a>
+      <a href="#gestion">Gestión</a>
+      <a href="#desviaciones">Desviaciones</a>
+      <a href="#documentos">Biblioteca</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" aria-label="Cambiar tema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="txt">
+      <div class="bar"></div>
+      <h1>RF 02 Trabajo en altura</h1>
+      <p>Cinco controles críticos que deben estar presentes antes de subir. Si falta uno, el trabajo no comienza.</p>
+    </div>
+    <img class="hero-logo" src="logo.png" alt="Logo GPRO Gerencia de Proyectos">
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="controles">
+    <h2>Controles críticos</h2>
+    <p class="sec-sub">Qué puede salir mal y qué lo evita.</p>
+    <dl class="card facts">
+      <div><dt>Evento top</dt><dd>Pérdida de equilibrio en altura física</dd></div>
+      <div><dt>Energía</dt><dd>Mecánica: potencial gravitatoria y cinética</dd></div>
+    </dl>
+    <h3 class="grp">Preventivos (CCP)</h3>
+    <p class="grp-s">Evitan que la persona pierda el equilibrio.</p>
+    <div class="grid ctrls" id="ccp"></div>
+    <h3 class="grp">Mitigadores (CCM)</h3>
+    <p class="grp-s">Evitan que una caída termine en fatalidad.</p>
+    <div class="grid ctrls" id="ccm" style="margin-bottom:0"></div>
+    <p class="src" id="otros-t">Otros controles del estándar</p>
+    <ul class="otros" id="otros"></ul>
+    <div class="card facts alcance">
+      <div><h3 class="grp">Aplica</h3><p>Actividades con potencial de caída desde 1,8 metros o más: andamios, plataformas móviles, puntos de trabajo sobre equipos, bordes desprotegidos, escalas verticales fijas, escalas con plataforma y techos inclinados.</p></div>
+      <div><h3 class="grp">No aplica</h3><p>Caída por colapso estructural, vanos por ausencia de grating o barandas, y trabajos verticales con cuerdas o saneamiento de taludes.</p></div>
+    </div>
+    <p class="src">Fuente: estándar SIGO-ECC-003-02, versión 002, vigencia 05-12-2025.</p>
+  </section>
+
+  <section id="verificacion">
+    <h2>Verificación en terreno</h2>
+    <p class="sec-sub">Elige tu rol y responde antes de comenzar. Las respuestas no se guardan: copia el resultado si necesitas registrarlo.</p>
+    <div class="roles" id="roles" role="group" aria-label="Rol"></div>
+    <form class="card check" id="check"></form>
+    <p class="src">Preguntas del estándar SIGO-ECC-003-02. No reemplazan los registros oficiales de la faena.</p>
+  </section>
+
+  <section id="carpetas">
+    <h2>Carpetas del RF 02</h2>
+    <p class="sec-sub">Misma estructura del OneDrive de la Gerencia. Los archivos marcados «Con permiso» se abren solo con una cuenta autorizada.</p>
+    <div class="grid cats" id="cats"></div>
+  </section>
+
+  <section id="gestion">
+    <h2>Gestión del RF 02</h2>
+    <p class="sec-sub">Implementación y reportabilidad del riesgo.</p>
+    <div class="grid kpis" id="kpis"></div>
+    <p class="src">Fuente: reportes <a href="https://gsso-drt.github.io/Reporte-Implementacion-RF.html" target="_blank" rel="noopener">Implementación RF</a> y <a href="https://gsso-drt.github.io/Foco-Gestion-Preventiva.html" target="_blank" rel="noopener">Foco de Gestión Preventiva</a> de la División Radomiro Tomic.</p>
+  </section>
+
+  <section id="desviaciones">
+    <h2>Desviaciones recientes</h2>
+    <p class="sec-sub">Reportes preventivos significativos asociados al RF 02.</p>
+    <div class="grid news" id="news"></div>
+  </section>
+
+  <section id="documentos">
+    <h2>RF 02 en la Biblioteca GPRO</h2>
+    <p class="sec-sub">Aparece aquí todo archivo cuyo nombre o carpeta diga «RF 2» o «RF 02».</p>
+    <div class="card docs" id="docs" aria-live="polite"><div class="empty">Cargando documentos… Puede tardar cerca de 30 segundos.</div></div>
+  </section>
+
+  <section id="links">
+    <h2>Links de interés</h2>
+    <p class="sec-sub">Accesos relacionados con la gestión de riesgos de fatalidad.</p>
+    <div class="grid links" id="links-g"></div>
+  </section>
+</main>
+
+<footer><div class="wrap">Gerencia de Proyectos · RF 02 Trabajo en altura</div></footer>
+<div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="p-title">
+  <div class="box">
+    <header>
+      <h3 id="p-title"></h3>
+      <a class="btn" id="p-open" target="_blank" rel="noopener">Abrir en OneDrive</a>
+      <button class="btn" id="p-close" type="button">Cerrar</button>
+    </header>
+    <div id="p-body" style="flex:1;display:flex;flex-direction:column;min-height:0"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+const C=window.CONFIG, $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function fecha(s){const d=new Date(String(s).length===10?s+"T12:00:00":s);return isNaN(d)?s:d.toLocaleDateString("es-CL",{day:"numeric",month:"long",year:"numeric"});}
+function tam(b){b=+b||0;return b>1048576?(b/1048576).toFixed(1).replace(".",",")+" MB":Math.max(1,Math.round(b/1024))+" KB";}
+function ext(n){const m=String(n).match(/\.([a-z0-9]{1,5})$/i);return m?m[1]:"doc";}
+function toast(t){const el=$("#toast");el.textContent=t;el.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display="none",3200);}
+
+/* tema: comparte la preferencia con la Biblioteca */
+try{const t=localStorage.getItem("tema");if(t)document.documentElement.dataset.theme=t;}catch(e){}
+$("#themeBtn").onclick=()=>{
+  const cur=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  const nx=cur==="dark"?"light":"dark";
+  document.documentElement.dataset.theme=nx;
+  try{localStorage.setItem("tema",nx)}catch(e){}
+};
+$("#home").href=C.BIBLIOTECA;
+
+/* controles */
+const tarjeta=c=>`<article class="card ctrl"><span class="code">${esc(c.cod)}</span><h4>${esc(c.nombre)}</h4><p>${esc(c.resumen)}</p></article>`;
+$("#ccp").innerHTML=C.CONTROLES.filter(c=>/^CCP/.test(c.cod)).map(tarjeta).join("");
+$("#ccm").innerHTML=C.CONTROLES.filter(c=>/^CCM/.test(c.cod)).map(tarjeta).join("");
+$("#otros").innerHTML=C.OTROS_CONTROLES.map(([k,t])=>`<li><b>${esc(k)}</b> ${esc(t)}</li>`).join("");
+
+/* verificación por rol */
+const ROLES={
+  trabajador:{t:"Trabajador/a",no:"Detén la actividad, aplica tarjeta verde y avisa a tu supervisor. Falta: "},
+  supervisor:{t:"Supervisor/a",no:"Detén la actividad y asegura el control antes de seguir. Falta: "},
+  ejecutivo:{t:"Ejecutivo/a",no:"Hay controles sin respaldo: "}
+};
+const form=$("#check"); let Q=[], rol="trabajador";
+function dibujar(){
+  Q=[];
+  $("#roles").innerHTML=Object.entries(ROLES).map(([k,r])=>`<button type="button" class="btn${k===rol?" primary":""}" data-rol="${k}" aria-pressed="${k===rol}">${r.t}</button>`).join("");
+  form.innerHTML=C.CONTROLES.map(c=>`<fieldset><legend><span class="code">${esc(c.cod)}</span>${esc(c.nombre)}</legend>`+
+    c[rol].map(p=>{const i=Q.push({cod:c.cod,p})-1;
+      return `<div class="q" role="radiogroup" aria-labelledby="q${i}"><span id="q${i}">${esc(p)}</span><div class="opts">`+
+        [["Sí","si"],["No","no"]].map(([t,v])=>`<label><input type="radio" name="r${i}" value="${v}"><span class="${v}">${t}</span></label>`).join("")+`</div></div>`;
+    }).join("")+`</fieldset>`).join("")+
+    `<div class="result" id="res"><p id="res-t" role="status"></p><button type="button" class="btn" id="copiar">Copiar resultado</button><button type="reset" class="btn">Limpiar</button></div>`;
+  $("#copiar").onclick=copiar;
+  pintar();
+}
+function estado(){
+  const r=Q.map((q,i)=>({...q,v:(form.querySelector(`input[name=r${i}]:checked`)||{}).value}));
+  const no=r.filter(x=>x.v==="no"), falta=r.filter(x=>!x.v).length;
+  if(no.length) return {r,cls:"bad",t:ROLES[rol].no+[...new Set(no.map(x=>x.cod))].join(", ")+"."};
+  if(falta===Q.length) return {r,cls:"",t:`${Q.length} preguntas por responder.`};
+  if(falta) return {r,cls:"",t:falta===1?"Queda 1 pregunta por responder.":`Quedan ${falta} preguntas por responder.`};
+  return {r,cls:"good",t:"Todas las respuestas son «Sí»."};
+}
+function pintar(){const e=estado();$("#res").className="result "+e.cls;$("#res-t").textContent=e.t;}
+form.onchange=pintar; form.onreset=()=>setTimeout(pintar); form.onsubmit=e=>e.preventDefault();
+$("#roles").onclick=e=>{const b=e.target.closest("[data-rol]");if(b&&b.dataset.rol!==rol){rol=b.dataset.rol;dibujar();$(`[data-rol=${rol}]`).focus();}};
+async function copiar(){
+  const e=estado();
+  const txt="Verificación RF 02 Trabajo en altura · "+ROLES[rol].t+"\n"+new Date().toLocaleString("es-CL")+"\n"+e.t+"\n\n"+e.r.map(x=>`[${x.cod}] ${x.p} ${{si:"Sí",no:"NO"}[x.v]||"Sin responder"}`).join("\n");
+  try{await navigator.clipboard.writeText(txt);toast("Resultado copiado");}catch(_){toast("No se pudo copiar en este navegador");}
+}
+dibujar();
+
+/* carpetas */
+const FOLDER='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+C.CARPETAS.filter(c=>c.evidencias).forEach(c=>{
+  c.carpetas=C.CONTROLES.map(k=>({nombre:k.cod,texto:k.nombre,ruta:"RF 02/"+k.cod,
+    req:k.req.map(([n,ev,m],i)=>({ev:"EV "+(i+1),n,texto:ev,m}))}));
+});
+const contar=n=>(n.archivos||[]).length+(n.carpetas||[]).reduce((s,x)=>s+contar(x),0);
+const resumen=n=>{const a=contar(n); if(n.req) return n.req.length+" evidencias";
+  if(n.evidencias) return n.carpetas.length+" carpetas de evidencia"; return a?a+" archivo"+(a>1?"s":""):"Vacía";};
+const nube=r=>C.ONEDRIVE+encodeURIComponent(C.ONEDRIVE_RAIZ+"/"+r);
+let camino=[], origen=null;
+$("#cats").innerHTML=C.CARPETAS.map((c,i)=>`<button type="button" class="card cat" data-ir="${i}"><span class="ico">${FOLDER}</span><h3>${esc(c.nombre)}</h3><p>${esc(c.texto)}</p><span class="go">${resumen(c)} →</span></button>`).join("");
+function abrir(){
+  let n={nombre:"Carpetas",carpetas:C.CARPETAS}, ruta=[]; const migas=[];
+  camino.forEach((i,k)=>{n=n.carpetas[i];ruta.push(n.ruta||n.nombre);migas.push([n.nombre,k+1]);});
+  const url=nube(ruta.join("/"));
+  $("#p-title").innerHTML=migas.map(([t,k])=>k<migas.length?`<button type="button" class="miga" data-sube="${k}">${esc(t)}</button> / `:esc(t)).join("");
+  $("#p-open").href=url;
+  const filas=(n.carpetas||[]).map((c,i)=>`<li><span class="fi">${FOLDER}</span><span class="fn"><b>${esc(c.nombre)}</b><small>${c.texto?esc(c.texto)+" · ":""}${resumen(c)}</small></span><button type="button" class="btn" data-baja="${i}" aria-label="Abrir ${esc(c.nombre)}">Abrir</button></li>`)
+   .concat((n.req||[]).map(r=>`<li><span class="fi ev">${esc(r.ev)}</span><span class="fn"><b>${esc(r.n)}</b><small>${esc(r.texto)}</small></span><span class="badge">${esc(r.m)}</span></li>`))
+   .concat((n.archivos||[]).map(f=>`<li><span class="fi">${esc(ext(f.nombre))}</span><span class="fn"><b>${esc(f.nombre)}</b><small>${esc(f.nota||"")}</small></span>${f.url
+      ?`<a class="btn" href="${esc(f.url)}" target="_blank" rel="noopener">Ver</a><a class="btn primary" href="${esc(f.url)}" download>Descargar</a>`
+      :`<span class="badge gris">Con permiso</span><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">OneDrive</a>`}</li>`));
+  $("#p-body").innerHTML=filas.length?`<ul class="files">${filas.join("")}</ul>`:`<div class="note">Esta carpeta aún no tiene archivos.</div>`;
+  $("#panel").classList.add("on"); document.body.style.overflow="hidden";
+}
+function cerrar(){$("#panel").classList.remove("on");document.body.style.overflow="";if(origen)origen.focus();origen=null;}
+$("#cats").onclick=e=>{const b=e.target.closest("[data-ir]");if(!b)return;origen=b;camino=[+b.dataset.ir];abrir();$("#p-close").focus();};
+$("#panel").onclick=e=>{
+  if(e.target.id==="panel") return cerrar();
+  const s=e.target.closest("[data-sube]"), b=e.target.closest("[data-baja]");
+  if(s) camino=camino.slice(0,+s.dataset.sube); else if(b) camino.push(+b.dataset.baja); else return;
+  abrir(); $("#p-close").focus();
+};
+$("#p-close").onclick=cerrar;
+addEventListener("keydown",e=>{
+  if(!$("#panel").classList.contains("on")) return;
+  if(e.key==="Escape") cerrar();
+  if(e.key==="Tab"){const f=[...$("#panel").querySelectorAll("a[href],button")],a=document.activeElement;
+    if(e.shiftKey&&a===f[0]){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&a===f[f.length-1]){e.preventDefault();f[0].focus();}}
+});
+
+/* gestión, desviaciones y links */
+$("#kpis").innerHTML=C.INDICADORES.map(k=>`<div class="card kpi"><div class="lbl">${esc(k.nombre)}</div><div class="val">${esc(k.valor)}<small>${esc(k.unidad)}</small></div><div class="meta">${esc(k.nota)}</div>${k.pct!=null?`<div class="meter"><i style="width:${+k.pct}%"></i></div>`:""}</div>`).join("");
+$("#news").innerHTML=[...C.DESVIACIONES].sort((a,b)=>b.fecha.localeCompare(a.fecha)).map(d=>`<article class="card new"><span class="code">${esc(d.control)}</span><time datetime="${esc(d.fecha)}">${esc(fecha(d.fecha))}</time><h3>${esc(d.titulo)}</h3><p class="who">${esc(d.empresa)}</p><p style="color:var(--text)">${esc(d.texto)}</p><p style="margin-top:10px"><a href="${esc(d.enlace)}" target="_blank" rel="noopener">Ver informe flash</a></p></article>`).join("");
+$("#links-g").innerHTML=C.LINKS.map(l=>`<div class="card lnk"><h3>${esc(l.nombre)}</h3><p>${esc(l.texto)}</p><a href="${esc(l.url)}" target="_blank" rel="noopener" style="font-weight:600;font-size:13.5px">Abrir enlace →</a></div>`).join("");
+
+/* documentos: solo lectura desde la Biblioteca */
+const RF2=/RF[\s_.-]*(?:N[°º]?\s*)?0?2(?!\d)/i;
+const web=u=>/^https?:\/\//i.test(u||"")?u:"";
+(async()=>{
+  try{
+    const r=await fetch(C.API_URL+"?t="+Date.now()), j=await r.json();
+    if(!j.ok) throw new Error(j.error||"Error al leer");
+    const out=[];
+    const ver=(n,ruta)=>{
+      (n.archivos||[]).forEach(f=>{if(RF2.test(f.nombre)||RF2.test(ruta))out.push({...f,ruta});});
+      (n.subcarpetas||[]).forEach(s=>ver(s,ruta+" / "+s.nombre));
+    };
+    (j.Categorias||[]).filter(c=>c["Categoría"]&&!/^no$/i.test(String(c["Visible (Sí/No)"]||"").trim())).forEach(c=>ver(c,c["Categoría"]));
+    out.sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)));
+    $("#docs").innerHTML=out.length?`<ul class="files">`+out.map(f=>`<li><span class="fi">${esc(ext(f.nombre))}</span>
+      <span class="fn"><b>${esc(f.nombre)}</b><small>${esc(f.ruta)} · ${esc(tam(f.tam))}</small></span>
+      ${web(f.ver)?`<a class="btn" href="${esc(f.ver)}" target="_blank" rel="noopener">Ver</a>`:""}
+      ${web(f.bajar)?`<a class="btn primary" href="${esc(f.bajar)}" target="_blank" rel="noopener">Descargar</a>`:""}</li>`).join("")+`</ul>`
+      :`<div class="empty">Aún no hay documentos del RF 02 en la Biblioteca. Sube uno con «RF 02» en el nombre y aparecerá aquí.</div>`;
+  }catch(e){
+    console.warn(e);
+    $("#docs").innerHTML=`<div class="empty">No se pudieron cargar los documentos. Recarga la página o búscalos en la <a href="${esc(C.BIBLIOTECA)}#biblioteca">Biblioteca GPRO</a>.</div>`;
+  }
+})();
+})();
+</script>
+</body>
+</html>
